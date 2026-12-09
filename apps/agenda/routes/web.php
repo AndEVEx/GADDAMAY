@@ -92,6 +92,9 @@ use App\Livewire\Profil\ProfilUser;
 use App\Livewire\Profil\KartuIdentitasDigital;
 use App\Livewire\Perduptar\KelolaPoinPerduptar;
 use App\Livewire\Ekskul\PresensiEkskul;
+use App\Livewire\Cbt\PanelCbt;
+use App\Http\Controllers\Cbt\CbtExamController;
+use App\Http\Controllers\Cbt\CbtReportController;
 
 // ============================================================
 // LIVEWIRE FILE UPLOAD OVERRIDE ROUTES (Catch all livewire upload paths)
@@ -394,6 +397,48 @@ Route::middleware(['auth'])->prefix('perduptar')->group(function () {
 // ============================================================
 Route::middleware(['auth'])->prefix('ekskul')->group(function () {
     Route::get('/presensi', PresensiEkskul::class)->name('ekskul.presensi');
+});
+
+// ============================================================
+// MODUL CBT & EXAM BROWSER TERPADU (Integrasi exam-cbt-v2)
+// ============================================================
+Route::prefix('cbt')->group(function () {
+    // Entry point menu CBT
+    Route::get('/', function () {
+        if (auth()->check() && auth()->user()->canAccessCbtPanel()) {
+            return redirect()->route('cbt.panel');
+        }
+        return redirect()->route('cbt.ujian.dashboard');
+    })->name('cbt.index');
+
+    // Auth khusus Exambro / Peserta CBT
+    Route::get('/login', [CbtExamController::class, 'login'])->name('cbt.login');
+    Route::post('/auth', [CbtExamController::class, 'auth'])->name('cbt.auth');
+    Route::get('/logout', [CbtExamController::class, 'logout'])->name('cbt.logout');
+
+    // Area Panel Manajemen CBT (Admin, Proktor, Guru, Pengawas, Waka, Kepsek)
+    Route::middleware(['auth'])->group(function () {
+        Route::get('/panel', PanelCbt::class)->name('cbt.panel');
+        Route::get('/monitoring/proyektor', [CbtReportController::class, 'proyektor'])->name('cbt.monitoring.proyektor');
+        Route::get('/soal/{kodeBank}/cetak', [CbtReportController::class, 'cetakNaskahSoal'])->name('cbt.soal.cetak');
+        Route::get('/peserta/cetak-kartu', [CbtReportController::class, 'cetakKartuPeserta'])->name('cbt.peserta.cetak-kartu');
+        Route::post('/peserta/import-excel', [CbtReportController::class, 'importPesertaExcel'])->name('cbt.peserta.import-excel');
+        Route::get('/daftar-hadir/cetak', [CbtReportController::class, 'cetakDaftarHadir'])->name('cbt.daftar-hadir.cetak');
+        Route::get('/hasil/cetak', [CbtReportController::class, 'cetakHasil'])->name('cbt.hasil.cetak');
+        Route::get('/hasil/excel', [CbtReportController::class, 'exportExcelHasil'])->name('cbt.hasil.excel');
+        Route::post('/upload-gambar', [CbtReportController::class, 'uploadGambar'])->name('cbt.upload-gambar');
+    });
+
+    // Area Runner Ujian Siswa (Exam Browser Protected)
+    Route::middleware(['exambro'])->prefix('ujian')->group(function () {
+        Route::get('/', [CbtExamController::class, 'dashboard'])->name('cbt.ujian.dashboard');
+        Route::get('/konfirmasi/{idJadwal}', [CbtExamController::class, 'konfirmasi'])->name('cbt.ujian.konfirmasi');
+        Route::post('/mulai/{idJadwal}', [CbtExamController::class, 'mulai'])->name('cbt.ujian.mulai');
+        Route::get('/kerjakan', [CbtExamController::class, 'kerjakan'])->name('cbt.ujian.kerjakan');
+        Route::post('/simpan-ajax', [CbtExamController::class, 'simpanJawabanAjax'])->name('cbt.ujian.simpan-ajax');
+        Route::get('/akhiri', [CbtExamController::class, 'akhiriUjian'])->name('cbt.ujian.akhiri');
+        Route::get('/selesai/{idJadwal}', [CbtExamController::class, 'selesai'])->name('cbt.ujian.selesai');
+    });
 });
 
 

@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
             'time-restriction' => \App\Http\Middleware\TimeRestrictionMiddleware::class,
+            'exambro' => \App\Http\Middleware\CheckExambroMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -191,4 +191,21 @@ class User extends Authenticatable
     {
         return in_array($this->role, ['admin', 'waka']);
     }
+
+    public function isProktorCbt(): bool
+    {
+        if (in_array($this->role, ['admin', 'waka', 'kepsek'])) {
+            return true;
+        }
+
+        return $this->penugasanJabatan()
+            ->where('status_aktif', true)
+            ->whereHas('masterJabatan', fn ($q) => $q->whereIn('kode_jabatan', ['proktor_cbt', 'proktor_tka', 'pengawas_cbt']))
+            ->exists();
+    }
+
+    public function canAccessCbtPanel(): bool
+    {
+        return in_array($this->role, ['admin', 'waka', 'kepsek', 'guru', 'ketua_mgmp', 'guru_piket']) || $this->isProktorCbt();
+    }
 }

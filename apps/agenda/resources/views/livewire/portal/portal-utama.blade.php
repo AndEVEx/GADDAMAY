@@ -73,7 +73,7 @@
             <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2 rounded-pill text-uppercase">
                 Pusat Navigasi Layanan
             </span>
-            <h2 class="fw-bold mt-2 text-dark">11 Modul Terpadu GADDAMAY</h2>
+            <h2 class="fw-bold mt-2 text-dark">13 Modul Terpadu GADDAMAY</h2>
             <p class="text-muted" style="max-width: 600px; margin: 0 auto;">
                 Satu sistem terintegrasi yang melayani seluruh siklus kegiatan siswa, guru, orang tua, dan mitra industri sekolah.
             </p>
@@ -373,6 +373,59 @@
                     <div class="pt-3 border-top d-flex gap-2">
                         <a href="{{ route('perduptar.poin') }}" class="btn btn-warning text-dark btn-sm flex-fill fw-bold shadow-sm">
                             Buku Saku Digital <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Modul 12: Matriks Ekstrakurikuler & Presensi QR --}}
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card p-4 h-100 d-flex flex-column justify-content-between border-success border-2 shadow-sm">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="rounded-3 p-3 shadow-sm text-white bg-success">
+                                <i class="bi bi-trophy-fill fs-3"></i>
+                            </div>
+                            <span class="badge bg-success text-white px-2 py-1 small fw-bold">
+                                <i class="bi bi-qr-code-scan me-1"></i>QR EKSKUL
+                            </span>
+                        </div>
+                        <h5 class="fw-bold mb-2 text-success">12. Ekstrakurikuler &amp; Presensi</h5>
+                        <p class="text-muted small mb-3">
+                            Presensi latihan pembina &amp; pelatih via <strong>Scan QR Kartu Pelajar Digital</strong> atau checklist manual, serta tampilan lencana ekskul di Kartu Siswa.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-top d-flex gap-2">
+                        <a href="{{ route('ekskul.presensi') }}" class="btn btn-success text-white btn-sm flex-fill fw-bold shadow-sm">
+                            Presensi Ekskul <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Modul 13: CBT & Exam Browser Sekolah --}}
+            <div class="col-md-6 col-lg-4">
+                <div class="module-card p-4 h-100 d-flex flex-column justify-content-between border-primary border-2 shadow-sm" style="border-color: #00117c !important;">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="rounded-3 p-3 shadow-sm text-white" style="background: #00117c;">
+                                <i class="bi bi-laptop-fill fs-3"></i>
+                            </div>
+                            <span class="badge text-white px-2 py-1 small fw-bold" style="background: #00117c;">
+                                <i class="bi bi-shield-lock-fill me-1"></i>EXAM BROWSER
+                            </span>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color: #00117c;">13. CBT (Ujian Sekolah)</h5>
+                        <p class="text-muted small mb-3">
+                            Sistem ujian resmi berbasis komputer &amp; <strong>Exam Browser</strong>: 6 tipe soal ANBK (PG, Kompleks, B/S, Menjodohkan SVG, Isian, Esai), Smart Import Word, Token Global, Live Proyektor &amp; Analisis Excel.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-top d-flex gap-2">
+                        <a href="{{ route('cbt.login') }}" class="btn text-white btn-sm flex-fill fw-bold shadow-sm" style="background: #00117c;">
+                            Ruang Ujian <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        <a href="{{ route('cbt.panel') }}" class="btn btn-outline-primary btn-sm flex-fill fw-semibold">
+                            Panel Proktor
                         </a>
                     </div>
                 </div>
