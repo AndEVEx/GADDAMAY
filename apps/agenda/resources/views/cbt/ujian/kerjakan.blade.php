@@ -209,6 +209,9 @@
         });
 
         function mulaiSemua() {
+            if (window.GaddamayAndroid && typeof window.GaddamayAndroid.enterExamMode === 'function') {
+                window.GaddamayAndroid.enterExamMode();
+            }
             inisialisasiNavigasi();
             muatSoal(0);
             mulaiTimerUjian(sisaWaktuServerDetik);

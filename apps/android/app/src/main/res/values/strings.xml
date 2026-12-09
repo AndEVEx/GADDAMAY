@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GADDAMAY</string>
+    <string name="school_name">SMK Negeri 2 Indramayu</string>
+    <string name="default_main_url">http://10.0.2.2:8000</string>
+    <string name="default_gate_url">http://10.0.2.2:8080</string>
+</resources>

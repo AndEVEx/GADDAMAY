@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_menu"
+        android:icon="@drawable/ic_grid"
+        android:title="Menu Apps" />
+    <item
+        android:id="@+id/nav_portal"
+        android:icon="@drawable/ic_school"
+        android:title="Portal KBM" />
+    <item
+        android:id="@+id/nav_cbt"
+        android:icon="@drawable/ic_exam"
+        android:title="CBT Ujian" />
+    <item
+        android:id="@+id/nav_kartu"
+        android:icon="@drawable/ic_qr"
+        android:title="Kartu QR" />
+</menu>

@@ -535,6 +535,11 @@
 
     // Fungsi trigger saat tombol "Install Aplikasi (PWA)" di Sidebar diklik
     window.installPWA = function() {
+        if (window.GaddamayAndroid) {
+            window.GaddamayAndroid.requestAllPermissions();
+            alert('Anda sedang menggunakan Aplikasi Android Resmi GADDAMAY v' + window.GaddamayAndroid.getAppVersion() + '. Seluruh izin perangkat dikelola secara native.');
+            return;
+        }
         if (deferredPrompt) {
             deferredPrompt.prompt();
             deferredPrompt.userChoice.then(function(choiceResult) {
@@ -546,7 +551,7 @@
                 deferredPrompt = null;
             });
         } else {
-            alert('Aplikasi sudah terinstall di HP/Komputer Anda atau browser ini belum mendukung instalasi PWA otomatis.');
+            alert('Silakan gunakan Aplikasi Android GADDAMAY APK resmi dari menu rilis GitHub/Sekolah untuk akses penuh kamera, GPS, dan Exam Browser.');
         }
     };
 
@@ -717,7 +722,14 @@
         }
     };
 
-    if ('serviceWorker' in navigator) {
+    const isGaddamayAndroidApp = Boolean(window.GaddamayAndroid) || navigator.userAgent.includes('GaddamayAndroid');
+
+    if (isGaddamayAndroidApp && 'serviceWorker' in navigator) {
+        // Pastikan Service Worker PWA tidak mengintervensi WebView Android & Exam Browser
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+            regs.forEach(function(r) { r.unregister(); });
+        });
+    } else if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
             navigator.serviceWorker.register('/sw.js').then(function(reg) {
                 console.log('PWA ServiceWorker registered with scope:', reg.scope);
